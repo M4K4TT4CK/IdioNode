@@ -13,7 +13,7 @@
 ![Ollama](https://img.shields.io/badge/Ollama-000000?style=flat&logo=ollama&logoColor=white)
 ![OpenAI Compatible](https://img.shields.io/badge/OpenAI--compatible-412991?style=flat&logo=openai&logoColor=white) 
 ![Tailscale](https://img.shields.io/badge/Tailscale-242424?style=flat&logo=tailscale&logoColor=white)
-![License: GPLv3](https://img.shields.io/badge/License-MIT-green?style=flat)
+![License: GPLv3](https://img.shields.io/badge/License-GPLv3-green?style=flat)
 
 ---
 
