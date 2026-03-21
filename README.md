@@ -217,4 +217,4 @@ rm -rf ./data/models   # removes downloaded models
 
 ## License
 
-MIT
+GPL v3
