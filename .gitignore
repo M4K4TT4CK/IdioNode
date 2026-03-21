@@ -1,2 +1,25 @@
-./data
+# Environment - user specific, never commit
 .env
+
+# Conversation data - user specific, never commit
+data/
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.venv/
+venv/
+env/
+*.egg-info/
+dist/
+build/
+
+# Mac
+.DS_Store
+
+# Editors
+.vscode/
+.idea/
+*.swp
+*.swo
