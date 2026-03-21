@@ -1,10 +1,27 @@
 # IdioNode
 
-A portable, self-contained local AI setup that runs a large language model on your machine using Docker and Ollama. Designed for developers who want a private, OpenAI-compatible API and a browser-based chat interface — with no data leaving your machine.
+<p align="center">
+  <img src="assets/logo.svg" alt="IdioNode" width="600"/>
+</p>
+
+> Idio - "One's own" + Node - "AI": A portable, self-contained local AI runtime. Run a private LLM on your machine with a browser chat UI and an OpenAI-compatible API — no data leaves your machine.
+
+![macOS](https://img.shields.io/badge/macOS-000000?style=flat&logo=apple&logoColor=white)
+![Windows](https://img.shields.io/badge/Windows-0078D4?style=flat&logo=windows&logoColor=white)
+![Linux](https://img.shields.io/badge/Linux-FCC624?style=flat&logo=linux&logoColor=black)
+![Docker](https://img.shields.io/badge/Docker-2496ED?style=flat&logo=docker&logoColor=white)
+![Ollama](https://img.shields.io/badge/Ollama-000000?style=flat&logo=ollama&logoColor=white)
+![OpenAI Compatible](https://img.shields.io/badge/OpenAI--compatible-412991?style=flat&logo=openai&logoColor=white) 
+![Tailscale](https://img.shields.io/badge/Tailscale-242424?style=flat&logo=tailscale&logoColor=white)
+![License: GPLv3](https://img.shields.io/badge/License-MIT-green?style=flat)
 
 ---
 
 ## What It Does
+
+<p align="center">
+  <img src="assets/features.svg" alt="Features" width="720"/>
+</p>
 
 | Feature | Details |
 |---|---|
@@ -13,6 +30,7 @@ A portable, self-contained local AI setup that runs a large language model on yo
 | 💬 Browser Chat UI | Open WebUI at `http://localhost:3000` |
 | 💾 Persistent Data | Models and chat history stored in `./data` |
 | 🔒 Private | Nothing leaves your machine |
+| 🌐 Tailscale | Optionally expose over your private Tailscale network |
 
 ---
 
@@ -51,6 +69,24 @@ Edit `.env` to change the model:
 OLLAMA_MODEL=llama3.2
 ```
 
+### Tailscale (optional)
+
+By default, ports bind to `localhost` (localhost only). To expose IdioNode across your [Tailscale](https://tailscale.com) network, set your Tailscale IP in `.env`:
+
+```bash
+TAILSCALE_IP=100.x.x.x   # your machine's Tailscale IP
+```
+
+Once set, services are accessible from any device on your Tailnet:
+
+```
+http://<TAILSCALE_IP>:3000       # Chat UI
+http://<TAILSCALE_IP>:11434      # Ollama API
+http://<TAILSCALE_IP>:11434/v1   # OpenAI-compatible API
+```
+
+Leave `TAILSCALE_IP` blank to keep everything local.
+
 ### Recommended Models
 
 | Model | Size | Best For |
@@ -61,6 +97,14 @@ OLLAMA_MODEL=llama3.2
 | `llama3.1:8b` | ~5GB | Best quality (16GB+ RAM recommended) |
 
 Full model list: [ollama.com/library](https://ollama.com/library)
+
+---
+
+## Architecture
+
+<p align="center">
+  <img src="assets/IdioNode.svg" alt="UML 2.5 Deployment Diagram"/>
+</p>
 
 ---
 
@@ -139,10 +183,10 @@ docker compose down
 
 ## Ports
 
-| Port | Service |
-|---|---|
-| `3000` | Open WebUI (browser chat) |
-| `11434` | Ollama API + OpenAI-compatible endpoint |
+| Port | Service | Bound to |
+|---|---|---|
+| `3000` | Open WebUI (browser chat) | `TAILSCALE_IP` or `localhost` |
+| `11434` | Ollama API + OpenAI-compatible endpoint | `TAILSCALE_IP` or `localhost` |
 
 ---
 
@@ -172,4 +216,5 @@ rm -rf ./data/models   # removes downloaded models
 ---
 
 ## License
-[ADD LATER]
+
+MIT

@@ -1,0 +1,109 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 130" width="720" height="130">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#0f0f1a"/>
+      <stop offset="100%" style="stop-color:#1a1a2e"/>
+    </linearGradient>
+    <linearGradient id="card1" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#1e1b4b"/>
+      <stop offset="100%" style="stop-color:#0f0f1a"/>
+    </linearGradient>
+    <linearGradient id="card2" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#042f2e"/>
+      <stop offset="100%" style="stop-color:#0f0f1a"/>
+    </linearGradient>
+    <linearGradient id="card3" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#1c1917"/>
+      <stop offset="100%" style="stop-color:#0f0f1a"/>
+    </linearGradient>
+    <linearGradient id="card4" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#0c1a2e"/>
+      <stop offset="100%" style="stop-color:#0f0f1a"/>
+    </linearGradient>
+    <linearGradient id="card5" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#1a0a2e"/>
+      <stop offset="100%" style="stop-color:#0f0f1a"/>
+    </linearGradient>
+    <filter id="glow">
+      <feGaussianBlur stdDeviation="2" result="coloredBlur"/>
+      <feMerge><feMergeNode in="coloredBlur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+
+  <rect width="720" height="130" fill="url(#bg)" rx="10"/>
+
+  <!-- ── Card 1: Local LLM ── -->
+  <rect x="12" y="15" width="128" height="100" rx="8" fill="url(#card1)" stroke="#312e81" stroke-width="1"/>
+  <g transform="translate(76,48)" fill="none" stroke="#818cf8" stroke-width="1.5" stroke-linecap="round" filter="url(#glow)">
+    <path d="M-8,-10 C-16,-10 -18,-3 -16,4 C-14,10 -8,12 -8,8"/>
+    <path d="M8,-10 C16,-10 18,-3 16,4 C14,10 8,12 8,8"/>
+    <line x1="0" y1="-10" x2="0" y2="8"/>
+    <line x1="-8" y1="-3" x2="8" y2="-3"/>
+    <line x1="-8" y1="3" x2="8" y2="3"/>
+    <line x1="0" y1="8" x2="0" y2="12"/>
+  </g>
+  <text x="76" y="80" font-family="'SF Pro Display','Segoe UI',system-ui,sans-serif" font-size="11" font-weight="600" fill="#c7d2fe" text-anchor="middle">Local LLM</text>
+  <text x="76" y="95" font-family="'SF Pro Text','Segoe UI',system-ui,sans-serif" font-size="9" fill="#64748b" text-anchor="middle">Any Ollama model</text>
+  <text x="76" y="107" font-family="'SF Pro Text','Segoe UI',system-ui,sans-serif" font-size="9" fill="#64748b" text-anchor="middle">runs on your hardware</text>
+
+  <!-- ── Card 2: Private ── -->
+  <rect x="152" y="15" width="128" height="100" rx="8" fill="url(#card2)" stroke="#0d9488" stroke-width="1"/>
+  <g transform="translate(216,47)" fill="none" stroke="#2dd4bf" stroke-width="1.5" stroke-linecap="round" filter="url(#glow)">
+    <!-- lock body -->
+    <rect x="-10" y="-2" width="20" height="16" rx="3"/>
+    <!-- lock shackle -->
+    <path d="M-6,-2 L-6,-8 C-6,-13 6,-13 6,-8 L6,-2"/>
+    <!-- keyhole -->
+    <circle cx="0" cy="7" r="3"/>
+    <line x1="0" y1="10" x2="0" y2="13"/>
+  </g>
+  <text x="216" y="80" font-family="'SF Pro Display','Segoe UI',system-ui,sans-serif" font-size="11" font-weight="600" fill="#99f6e4" text-anchor="middle">100% Private</text>
+  <text x="216" y="95" font-family="'SF Pro Text','Segoe UI',system-ui,sans-serif" font-size="9" fill="#64748b" text-anchor="middle">No data sent to</text>
+  <text x="216" y="107" font-family="'SF Pro Text','Segoe UI',system-ui,sans-serif" font-size="9" fill="#64748b" text-anchor="middle">any cloud service</text>
+
+  <!-- ── Card 3: OpenAI Compatible ── -->
+  <rect x="292" y="15" width="136" height="100" rx="8" fill="url(#card3)" stroke="#78716c" stroke-width="1"/>
+  <g transform="translate(360,47)" fill="none" stroke="#a8a29e" stroke-width="1.5" stroke-linecap="round" filter="url(#glow)">
+    <!-- plug icon -->
+    <rect x="-8" y="-4" width="16" height="14" rx="2"/>
+    <line x1="-4" y1="-4" x2="-4" y2="-10"/>
+    <line x1="4" y1="-4" x2="4" y2="-10"/>
+    <line x1="0" y1="10" x2="0" y2="14"/>
+    <!-- socket holes -->
+    <line x1="-3" y1="1" x2="-3" y2="5"/>
+    <line x1="3" y1="1" x2="3" y2="5"/>
+  </g>
+  <text x="360" y="80" font-family="'SF Pro Display','Segoe UI',system-ui,sans-serif" font-size="11" font-weight="600" fill="#d6d3d1" text-anchor="middle">OpenAI API</text>
+  <text x="360" y="93" font-family="'SF Pro Display','Segoe UI',system-ui,sans-serif" font-size="11" font-weight="600" fill="#d6d3d1" text-anchor="middle">Compatible</text>
+  <text x="360" y="107" font-family="'SF Pro Text','Segoe UI',system-ui,sans-serif" font-size="9" fill="#64748b" text-anchor="middle">Drop-in replacement</text>
+
+  <!-- ── Card 4: Chat UI ── -->
+  <rect x="440" y="15" width="128" height="100" rx="8" fill="url(#card4)" stroke="#1e40af" stroke-width="1"/>
+  <g transform="translate(504,47)" fill="none" stroke="#60a5fa" stroke-width="1.5" stroke-linecap="round" filter="url(#glow)">
+    <!-- chat bubble -->
+    <path d="M-12,-10 L12,-10 C14,-10 15,-9 15,-7 L15,4 C15,6 14,7 12,7 L4,7 L0,12 L-4,7 L-12,7 C-14,7 -15,6 -15,4 L-15,-7 C-15,-9 -14,-10 -12,-10 Z"/>
+    <!-- dots inside -->
+    <circle cx="-5" cy="-1" r="1.5" fill="#60a5fa"/>
+    <circle cx="0" cy="-1" r="1.5" fill="#60a5fa"/>
+    <circle cx="5" cy="-1" r="1.5" fill="#60a5fa"/>
+  </g>
+  <text x="504" y="80" font-family="'SF Pro Display','Segoe UI',system-ui,sans-serif" font-size="11" font-weight="600" fill="#93c5fd" text-anchor="middle">Browser Chat</text>
+  <text x="504" y="95" font-family="'SF Pro Text','Segoe UI',system-ui,sans-serif" font-size="9" fill="#64748b" text-anchor="middle">Open WebUI at</text>
+  <text x="504" y="107" font-family="'SF Mono','Fira Code',monospace" font-size="9" fill="#475569" text-anchor="middle">localhost:3000</text>
+
+  <!-- ── Card 5: Persistent ── -->
+  <rect x="580" y="15" width="128" height="100" rx="8" fill="url(#card5)" stroke="#5b21b6" stroke-width="1"/>
+  <g transform="translate(644,47)" fill="none" stroke="#c4b5fd" stroke-width="1.5" stroke-linecap="round" filter="url(#glow)">
+    <!-- database stack -->
+    <ellipse cx="0" cy="-10" rx="12" ry="4"/>
+    <line x1="-12" y1="-10" x2="-12" y2="2"/>
+    <line x1="12" y1="-10" x2="12" y2="2"/>
+    <ellipse cx="0" cy="2" rx="12" ry="4"/>
+    <line x1="-12" y1="2" x2="-12" y2="10"/>
+    <line x1="12" y1="2" x2="12" y2="10"/>
+    <ellipse cx="0" cy="10" rx="12" ry="4"/>
+  </g>
+  <text x="644" y="80" font-family="'SF Pro Display','Segoe UI',system-ui,sans-serif" font-size="11" font-weight="600" fill="#ddd6fe" text-anchor="middle">Persistent</text>
+  <text x="644" y="95" font-family="'SF Pro Text','Segoe UI',system-ui,sans-serif" font-size="9" fill="#64748b" text-anchor="middle">Models + history</text>
+  <text x="644" y="107" font-family="'SF Pro Text','Segoe UI',system-ui,sans-serif" font-size="9" fill="#64748b" text-anchor="middle">survive restarts</text>
+</svg>

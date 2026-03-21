@@ -1,0 +1,80 @@
+@startuml IdioNode
+
+' ─── Theme ────────────────────────────────────────────────
+skinparam monochrome true
+skinparam shadowing false
+skinparam defaultFontName "Courier New"
+skinparam defaultFontSize 12
+skinparam ArrowColor #000000
+
+' ─── Diagram ──────────────────────────────────────────────
+title IdioNode
+
+node "Host Machine" <<device>> as host {
+
+  node "Docker" <<executionEnvironment>> as docker {
+
+    component "Open WebUI" <<component>> as webui
+    note right of webui
+      Image: open-webui:main
+      Port: 3000 → 8080
+      WEBUI_AUTH=false
+    end note
+
+    component "Ollama" <<component>> as ollama
+    note left of ollama
+      Image: ollama/ollama
+      Port: 11434 → 11434
+      Healthcheck: ollama list
+    end note
+
+    ' Assembly connector — WebUI requires OllamaAPI, Ollama provides it
+    webui -(0- ollama : OllamaAPI\n//http://ollama:11434//
+
+    artifact "./data/webui" <<artifact>> as dataWebui
+    artifact "./data/models" <<artifact>> as dataModels
+    artifact ".env" <<artifact>> as envFile
+
+    webui ..> dataWebui  : <<deploy>>
+    ollama ..> dataModels : <<deploy>>
+    ollama ..> envFile    : <<deploy>>
+    webui  ..> envFile    : <<deploy>>
+
+    webui -[hidden]down-> dataWebui
+    ollama -[hidden]down-> dataModels
+
+  }
+
+}
+
+' ─── External access ──────────────────────────────────────
+actor "Browser\nUser" as browser
+actor "API\nClient" as apiclient
+
+browser --> webui   : HTTP :3000
+apiclient --> ollama : HTTP :11434\n(OpenAI-compatible /v1)
+
+' ─── Tailscale (optional) ─────────────────────────────────
+node "Tailscale Network" <<optional>> as tailscale {
+  actor "Remote\nDevice" as remote
+}
+
+note bottom of tailscale
+  Set TAILSCALE_IP in .env to
+  bind ports to Tailscale IP.
+  Default: 127.0.0.1 (localhost only)
+end note
+
+remote --> webui   : HTTP <TAILSCALE_IP>:3000
+remote --> ollama  : HTTP <TAILSCALE_IP>:11434
+
+' ─── Legend ───────────────────────────────────────────────
+legend bottom right
+  |= Symbol     |= Meaning              |
+  | -(0-        | Assembly connector    |
+  | ..>         | <<deploy>>            |
+  | -->         | Communication path    |
+  | <<optional>>| Requires TAILSCALE_IP |
+endlegend
+
+@enduml

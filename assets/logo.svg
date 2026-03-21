@@ -1,0 +1,102 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 200" width="600" height="200">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#0f0f1a;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#1a1a2e;stop-opacity:1" />
+    </linearGradient>
+    <linearGradient id="nodeGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#7c3aed;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#4f46e5;stop-opacity:1" />
+    </linearGradient>
+    <linearGradient id="pulseGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#a78bfa;stop-opacity:0.3" />
+      <stop offset="100%" style="stop-color:#818cf8;stop-opacity:0" />
+    </linearGradient>
+    <filter id="glow">
+      <feGaussianBlur stdDeviation="3" result="coloredBlur"/>
+      <feMerge>
+        <feMergeNode in="coloredBlur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <filter id="softglow">
+      <feGaussianBlur stdDeviation="6" result="coloredBlur"/>
+      <feMerge>
+        <feMergeNode in="coloredBlur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- Background -->
+  <rect width="600" height="200" fill="url(#bgGrad)" rx="12"/>
+
+  <!-- Grid dots -->
+  <g opacity="0.15" fill="#818cf8">
+    <circle cx="30" cy="30" r="1.5"/><circle cx="60" cy="30" r="1.5"/><circle cx="90" cy="30" r="1.5"/>
+    <circle cx="30" cy="60" r="1.5"/><circle cx="60" cy="60" r="1.5"/><circle cx="90" cy="60" r="1.5"/>
+    <circle cx="30" cy="90" r="1.5"/><circle cx="60" cy="90" r="1.5"/><circle cx="90" cy="90" r="1.5"/>
+    <circle cx="510" cy="110" r="1.5"/><circle cx="540" cy="110" r="1.5"/><circle cx="570" cy="110" r="1.5"/>
+    <circle cx="510" cy="140" r="1.5"/><circle cx="540" cy="140" r="1.5"/><circle cx="570" cy="140" r="1.5"/>
+    <circle cx="510" cy="170" r="1.5"/><circle cx="540" cy="170" r="1.5"/><circle cx="570" cy="170" r="1.5"/>
+  </g>
+
+  <!-- Node network lines -->
+  <g opacity="0.25" stroke="#7c3aed" stroke-width="1" fill="none">
+    <line x1="100" y1="100" x2="140" y2="70"/>
+    <line x1="100" y1="100" x2="140" y2="130"/>
+    <line x1="140" y1="70" x2="160" y2="100"/>
+    <line x1="140" y1="130" x2="160" y2="100"/>
+  </g>
+
+  <!-- Outer pulse ring -->
+  <circle cx="100" cy="100" r="46" fill="url(#pulseGrad)" />
+
+  <!-- Node connections (small satellites) -->
+  <circle cx="140" cy="70" r="6" fill="#4f46e5" opacity="0.7" filter="url(#glow)"/>
+  <circle cx="140" cy="130" r="6" fill="#4f46e5" opacity="0.7" filter="url(#glow)"/>
+  <circle cx="160" cy="100" r="5" fill="#7c3aed" opacity="0.6" filter="url(#glow)"/>
+
+  <!-- Main node circle -->
+  <circle cx="100" cy="100" r="36" fill="url(#nodeGrad)" filter="url(#softglow)"/>
+  <circle cx="100" cy="100" r="36" fill="none" stroke="#a78bfa" stroke-width="1.5" opacity="0.6"/>
+
+  <!-- Brain/AI icon inside node -->
+  <!-- Simple circuit-style icon -->
+  <g transform="translate(100,100)" fill="none" stroke="#e9d5ff" stroke-width="1.8" stroke-linecap="round" opacity="0.95">
+    <!-- left hemisphere -->
+    <path d="M-8,-12 C-18,-12 -22,-4 -20,4 C-18,12 -10,14 -8,10"/>
+    <!-- right hemisphere -->
+    <path d="M8,-12 C18,-12 22,-4 20,4 C18,12 10,14 8,10"/>
+    <!-- center spine -->
+    <line x1="0" y1="-12" x2="0" y2="10"/>
+    <!-- horizontal connectors -->
+    <line x1="-8" y1="-4" x2="8" y2="-4"/>
+    <line x1="-8" y1="4" x2="8" y2="4"/>
+    <!-- bottom stem -->
+    <line x1="-4" y1="10" x2="4" y2="10"/>
+    <line x1="0" y1="10" x2="0" y2="14"/>
+  </g>
+
+  <!-- Wordmark -->
+  <text x="195" y="88" font-family="'SF Pro Display', 'Segoe UI', system-ui, sans-serif" font-size="52" font-weight="700" letter-spacing="-2" filter="url(#glow)"><tspan fill="#f5f3ff">Idio</tspan><tspan fill="#a78bfa">Node</tspan></text>
+  <text x="195" y="88" font-family="'SF Pro Display', 'Segoe UI', system-ui, sans-serif" font-size="52" font-weight="700" letter-spacing="-2"><tspan fill="#f5f3ff">Idio</tspan><tspan fill="#a78bfa">Node</tspan></text>
+
+  <!-- Tagline -->
+  <text x="196" y="120" font-family="'SF Pro Text', 'Segoe UI', system-ui, sans-serif" font-size="15" fill="#94a3b8" letter-spacing="0.5">Local AI. Private. OpenAI-compatible.</text>
+
+  <!-- Separator line -->
+  <line x1="196" y1="130" x2="490" y2="130" stroke="#334155" stroke-width="1" opacity="0.6"/>
+
+  <!-- Badge row -->
+  <g font-family="'SF Mono', 'Fira Code', monospace" font-size="11" fill="#64748b">
+    <circle cx="206" cy="148" r="3" fill="#7c3aed" opacity="0.8"/>
+    <text x="215" y="152">Ollama</text>
+    <circle cx="270" cy="148" r="3" fill="#4f46e5" opacity="0.8"/>
+    <text x="279" y="152">Open WebUI</text>
+    <circle cx="356" cy="148" r="3" fill="#0ea5e9" opacity="0.8"/>
+    <text x="365" y="152">Docker</text>
+    <circle cx="410" cy="148" r="3" fill="#10b981" opacity="0.8"/>
+    <text x="419" y="152">100% Local</text>
+  </g>
+</svg>

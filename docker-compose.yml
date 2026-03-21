@@ -3,7 +3,7 @@ services:
     image: ollama/ollama
     container_name: idionode-ollama
     ports:
-      - "11434:11434"
+      - "${TAILSCALE_IP:-127.0.0.1}:11434:11434"
     volumes:
       - ./data/models:/root/.ollama
       - ./data/app:/root/idionode/data
@@ -21,10 +21,10 @@ services:
     image: ghcr.io/open-webui/open-webui:main
     container_name: idionode-webui
     ports:
-      - "3000:8080"
+      - "${TAILSCALE_IP:-127.0.0.1}:3000:8080"
     environment:
       - OLLAMA_BASE_URL=http://ollama:11434
-      - WEBUI_AUTH=false
+      - WEBUI_AUTH=${WEBUI_AUTH:-true}
     volumes:
       - ./data/webui:/app/backend/data
     depends_on:
